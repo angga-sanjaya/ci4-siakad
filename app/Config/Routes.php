@@ -8,28 +8,38 @@ $routes->get('/', 'Home::index');
 
 $routes->get('/beranda', 'Home::index');
 
-// Menampilkan seluruh mahasiswa
-$routes->get('mahasiswa', 'Mahasiswa::index');
+// Melindungi seluruh route mahasiswa dengan filter auth
+$routes->group('mahasiswa', ['filter' => 'auth'], function ($routes) {
 
-// Menampilkan formulir tambah
-$routes->get('mahasiswa/create', 'Mahasiswa::create');
+    // Menampilkan seluruh mahasiswa
+    $routes->get('/', 'Mahasiswa::index');
 
-// Menyimpan data baru
-$routes->post('mahasiswa/store', 'Mahasiswa::store');
+    // Menampilkan formulir tambah
+    $routes->get('create', 'Mahasiswa::create');
 
-// Menampilkan formulir edit
-$routes->get('mahasiswa/edit/(:num)', 'Mahasiswa::edit/$1');
+    // Menyimpan data baru
+    $routes->post('store', 'Mahasiswa::store');
 
-// Memproses perubahan data
-$routes->post('mahasiswa/update/(:num)', 'Mahasiswa::update/$1');
+    // Menampilkan formulir edit
+    $routes->get('edit/(:num)', 'Mahasiswa::edit/$1');
 
-// Menghapus data
-$routes->post('mahasiswa/delete/(:num)', 'Mahasiswa::delete/$1');
+    // Memproses perubahan data
+    $routes->post('update/(:num)', 'Mahasiswa::update/$1');
+
+    // Menghapus data
+    $routes->post('delete/(:num)', 'Mahasiswa::delete/$1');
+});
 
 $routes->get('/dosen', 'Home::dosen');
 
 $routes->get('/mata-kuliah', 'Home::matakuliah');
 
 $routes->get('/tentang', 'Home::tentang');
+
+// Mengatur Routing
+$routes->get('/login', 'Auth::login');
+$routes->post('/proses-login', 'Auth::prosesLogin');
+$routes->get('/logout', 'Auth::logout');
+
 
 // tanda / itu hanya untuk menamai alamat URL
